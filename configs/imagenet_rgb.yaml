@@ -11,8 +11,9 @@ download: true
 output_dir: results/imagenet_rgb
 
 seed: 42
-batch_size: 64
-num_workers: 2
+# Tuned for ~12GB VRAM (RTX 2060); ResNet-18 RGB can push batch size hard.
+batch_size: 256
+num_workers: 0  # keep 0 on Windows (multiprocessing hang risk)
 epochs: 15
 lr: 0.0003
 weight_decay: 0.0001

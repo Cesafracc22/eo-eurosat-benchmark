@@ -1,14 +1,34 @@
-# Data & artifacts
+# Data & archives
 data/*
 !data/.gitkeep
-results/*
+*.zip
+
+# Results: keep small metrics/report; ignore everything else under results/
+results/**
 !results/.gitkeep
 !results/README.md
-runs/
-checkpoints/
+!results/SUMMARY.md
+!results/**/
+!results/**/config.yaml
+!results/**/metrics.json
+!results/**/history.json
+!results/**/test_metrics.json
+!results/report/
+!results/report/**
+
+# Skip known bad / local-only experiment folders
+results/imagenet_rgb_INVALID_eurosat100/
+
+# Checkpoints & training logs
 *.ckpt
 *.pt
 *.pth
+*.pid
+*.err
+train_*.log
+*.log
+runs/
+checkpoints/
 
 # Python
 __pycache__/

@@ -1,0 +1,18 @@
+# MSI smoke: 13 bands, random init (no MoCo download). CPU-friendly.
+experiment_name: smoke_eurosat100_msi
+dataset: eurosat100
+bands: all
+weights: none
+model: resnet18
+
+data_root: data
+download: true
+output_dir: results/smoke_eurosat100_msi
+
+seed: 42
+batch_size: 4
+num_workers: 0
+epochs: 1
+lr: 0.001
+weight_decay: 0.0001
+early_stopping_patience: 1
