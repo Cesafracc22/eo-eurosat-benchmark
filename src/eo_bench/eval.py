@@ -1,3 +1,5 @@
+"""Load a checkpoint and score one dataloader."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -19,11 +21,12 @@ def evaluate_model(
     ckpt = torch.load(checkpoint_path, map_location=device, weights_only=False)
     cfg = ckpt["cfg"]
 
+    # Architecture only; trained weights come from the checkpoint
     model = build_model(
         name=cfg.get("model", "resnet18"),
         in_channels=int(ckpt["in_channels"]),
         num_classes=int(ckpt["num_classes"]),
-        weights="none",  # load trained weights from checkpoint only
+        weights="none",
     )
     model.load_state_dict(ckpt["model_state"])
     model.to(device)

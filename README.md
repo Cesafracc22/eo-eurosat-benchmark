@@ -1,8 +1,8 @@
 # eo-eurosat-benchmark
 
-Reproducible land-cover classification on **Sentinel-2 / EuroSAT**.
+Land-cover classification on Sentinel-2 / EuroSAT.
 
-Compares a generic ImageNet ResNet-18 (RGB) with an in-domain Sentinel-2 MoCo ResNet-18 (13 MSI bands) under the same training and evaluation protocol.
+Compares ImageNet ResNet-18 (RGB) with Sentinel-2 MoCo ResNet-18 (13 MSI bands) under the same train/eval setup.
 
 ## Setup
 
@@ -18,11 +18,13 @@ pip install -r requirements.txt
 
 ## Run
 
+See `TESTING.md` for smoke → MoCo check → full baselines and troubleshooting.
+
 ```bash
-# tiny subset — check the pipeline first
+# tiny subset — pipeline check
 python scripts/train.py --config configs/smoke_eurosat100.yaml
 
-# full EuroSAT baselines
+# full EuroSAT baselines (GPU preferred)
 python scripts/train.py --config configs/imagenet_rgb.yaml
 python scripts/train.py --config configs/sentinel2_moco.yaml
 ```
@@ -32,6 +34,8 @@ Re-evaluate a checkpoint:
 ```bash
 python scripts/evaluate.py --checkpoint results/imagenet_rgb/best.pt
 ```
+
+Baseline numbers and figures: `results/SUMMARY.md`, `results/report/REPORT.md`.
 
 ## Layout
 
@@ -48,21 +52,21 @@ Each run writes `results/<name>/config.yaml`, `metrics.json`, `history.json`, `b
 
 ## Metrics
 
-Primary: **accuracy** and **macro-F1** on the official test split. Confusion matrix is stored in `metrics.json`.
+Primary: accuracy and macro-F1 on the official test split. Confusion matrix is in `metrics.json`.
 
 ## Design choices
 
 - Plain PyTorch training loop
-- TorchGeo for EuroSAT and Sentinel-2 pretrained weights
+- TorchGeo for EuroSAT and Sentinel-2 weights
 - Fixed TorchGeo / Neumann splits (not random file splits)
-- One seed in configs; multi-seed is optional follow-up
+- One seed in configs; multi-seed is optional
 - MSI band order aligned with SSL4EO / MoCo (see `NOTES.md`)
 
-## Optional next steps
+## Optional follow-ups
 
 - 3 seeds → mean ± std
 - few-shot (5% labels)
-- geospatial foundation model linear probe (e.g. Prithvi)
+- geospatial FM linear probe (e.g. Prithvi)
 
 ## License
 

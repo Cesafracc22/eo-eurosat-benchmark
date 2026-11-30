@@ -1,3 +1,5 @@
+"""Training loop: AdamW + plateau LR + early stop on val macro-F1."""
+
 from __future__ import annotations
 
 import json
@@ -32,6 +34,7 @@ def _run_split(
     device: torch.device,
     criterion: nn.Module | None = None,
 ) -> tuple[float, list[int], list[int]]:
+    """Eval pass; returns mean loss (if criterion) and label lists."""
     model.eval()
     losses: list[float] = []
     y_true: list[int] = []
@@ -147,6 +150,7 @@ def run_training(cfg: dict[str, Any]) -> dict[str, Any]:
             f"val_macro_f1={val_metrics['macro_f1']:.4f}"
         )
 
+        # Keep best checkpoint by val macro-F1
         if val_metrics["macro_f1"] > best_val_f1:
             best_val_f1 = val_metrics["macro_f1"]
             stale = 0
@@ -168,7 +172,7 @@ def run_training(cfg: dict[str, Any]) -> dict[str, Any]:
                 print(f"early stopping at epoch {epoch} (patience={patience})")
                 break
 
-    # Final test evaluation with best checkpoint
+    # Test with best checkpoint only
     test_metrics = evaluate_model(best_path, loaders["test"], device)
     summary = {
         "dataset": cfg["dataset"],

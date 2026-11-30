@@ -1,9 +1,4 @@
-"""Model builders for the EuroSAT benchmark.
-
-Weight regimes:
-- ImageNet RGB: generic vision baseline
-- Sentinel-2 MoCo (TorchGeo): in-domain EO pretraining on MSI
-"""
+"""ResNet-18 builders: ImageNet RGB, Sentinel-2 MoCo, or random init."""
 
 from __future__ import annotations
 

@@ -1,14 +1,14 @@
 # Notes
 
-Takeaways that shaped this repo. Sources: TorchGeo docs/tutorials, TorchGeo paper benchmarks, Corley et al. (CVPRW 2024) on remote-sensing pretrained-model evaluation, TerraTorch / Prithvi EuroSAT demos.
+Design notes. Sources: TorchGeo docs/tutorials and paper, Corley et al. (CVPRW 2024) on RS pretrained-model evaluation, TerraTorch / Prithvi EuroSAT demos.
 
-## What good EO benchmarks do
+## EO benchmark habits that matter here
 
-1. **Fixed splits** — TorchGeo EuroSAT uses Neumann et al. splits, not random shuffles of patches. Random splits can leak nearby tiles into val/test.
-2. **Report uncertainty** — TorchGeo paper reports mean ± std over seeds. This repo starts with one seed; multi-seed is a follow-up.
-3. **Compare weight regimes** — ImageNet RGB vs in-domain Sentinel-2 pretraining (MoCo/SeCo) is a standard comparison in EO transfer learning.
-4. **Preprocessing matters** — resize/normalization change transfer numbers a lot (Corley et al.). Keep transforms explicit and identical across runs when comparing.
-5. **Larger FMs are heavier** — Prithvi / TerraTorch need band subsetting, resize 64→224, and more dependencies. Useful extension; not required for a first working benchmark.
+1. **Fixed splits** — TorchGeo EuroSAT uses Neumann et al. splits, not random file shuffles. Random splits can leak nearby tiles into val/test.
+2. **Uncertainty** — TorchGeo paper reports mean ± std over seeds. This repo starts with one seed; multi-seed is a follow-up.
+3. **Weight regimes** — ImageNet RGB vs Sentinel-2 MoCo/SeCo is a common EO transfer comparison.
+4. **Preprocessing** — resize/normalization move the numbers (Corley et al.). Keep transforms explicit and matched across runs.
+5. **Larger FMs** — Prithvi / TerraTorch need band subsetting, 64→224 resize, and more deps. Optional later, not required for a first baseline.
 
 ## Dataset choice
 
