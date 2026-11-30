@@ -35,7 +35,24 @@ Re-evaluate a checkpoint:
 python scripts/evaluate.py --checkpoint results/imagenet_rgb/best.pt
 ```
 
-Baseline numbers and figures: `results/SUMMARY.md`, `results/report/REPORT.md`.
+## Results
+
+Full EuroSAT test set (5400 samples), CUDA, seed 42.
+
+| Model | Weights | Bands | Test acc | Test macro-F1 |
+|---|---|---|---|---|
+| ResNet-18 | ImageNet | RGB | 0.9728 | 0.9720 |
+| ResNet-18 | Sentinel-2 MoCo | 13 MSI | 0.9809 | 0.9803 |
+
+Details: [`results/SUMMARY.md`](results/SUMMARY.md), [`results/report/REPORT.md`](results/report/REPORT.md). More figures in [`results/report/figures/`](results/report/figures/).
+
+![Overall metrics](results/report/figures/04_overall_metrics_comparison.png)
+
+*Test accuracy and macro-F1 — ImageNet RGB vs Sentinel-2 MoCo.*
+
+![MoCo confusion matrix](results/report/figures/01_confusion_matrix_moco.png)
+
+*Confusion matrix (Sentinel-2 MoCo).*
 
 ## Layout
 
